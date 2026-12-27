@@ -1,0 +1,492 @@
+/* Tattie's own colours, from its app/src/theme.ts. Sage is only ever a fill: use --accent-text where it must be read. */
+:root {
+  --bg: #f0e9de;
+  --surface: #faf6ef;
+  --text: #1f2622;
+  --muted: #5a635e;
+  --sage: #97ac9f;
+  --on-sage: #1f2622;
+  --accent-text: #4f6b5a;
+  --rule: rgba(31, 38, 34, 0.12);
+  --float: 0 8px 24px rgba(31, 38, 34, 0.14), 0 1px 3px rgba(31, 38, 34, 0.1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1c211e;
+    --surface: #262c28;
+    --text: #f0e9de;
+    --muted: #a9b2ac;
+    --accent-text: #b5c9bc;
+    --rule: rgba(240, 233, 222, 0.12);
+    --float: 0 8px 24px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(240, 233, 222, 0.08);
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+/* As in the app, everything is in the device's own font. */
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font:
+    17px/1.55 system-ui,
+    -apple-system,
+    Roboto,
+    'Segoe UI',
+    sans-serif;
+}
+
+a {
+  color: var(--accent-text);
+  text-underline-offset: 3px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(2.125rem, 5vw, 3rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.4px;
+}
+
+h2 {
+  margin: 0 0 8px;
+  font-size: 1.65rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+h3 {
+  margin: 0 0 4px;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.wrap {
+  max-width: 62rem;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.narrow {
+  max-width: 42rem;
+}
+
+section {
+  padding: 32px 0;
+}
+
+.note,
+.subtitle,
+.caption {
+  color: var(--muted);
+}
+
+.note {
+  font-size: 0.94rem;
+}
+
+.caption {
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+
+.intro {
+  max-width: 40rem;
+  margin: 0;
+}
+
+/* Header and footer */
+
+.site-header .wrap,
+.site-footer .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 24px;
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  color: var(--text);
+  font-size: 1.375rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.brand img {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 20px;
+}
+
+nav a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  color: var(--muted);
+  text-decoration: none;
+}
+
+nav a:hover {
+  color: var(--text);
+}
+
+nav a[aria-current='page'] {
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* The small dash under the active tab in the app's tab bar. */
+.site-header nav a[aria-current='page']::after {
+  content: '';
+  position: absolute;
+  bottom: 6px;
+  left: calc(50% - 8px);
+  width: 16px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--text);
+}
+
+.site-footer {
+  margin-top: 48px;
+  border-top: 1px solid var(--rule);
+  color: var(--muted);
+  font-size: 0.94rem;
+}
+
+/* Cards: a lighter surface on the page, with no border and no shadow. */
+
+.card {
+  padding: 24px;
+  border-radius: 14px;
+  background: var(--surface);
+}
+
+.card > :last-child {
+  margin-bottom: 0;
+}
+
+/* Homepage */
+
+.hero {
+  display: grid;
+  grid-template-columns: 1fr minmax(0, 24rem);
+  align-items: center;
+  gap: 32px 64px;
+  padding-top: 40px;
+  padding-bottom: 40px;
+}
+
+.hero .lead {
+  max-width: 32rem;
+  margin: 16px 0;
+  font-size: 1.2rem;
+}
+
+.hero p:last-child {
+  margin-bottom: 0;
+}
+
+/* The example list, drawn like the app's own */
+
+.list ul,
+.total ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.list > .caption {
+  margin: 0;
+}
+
+.list-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.list-title {
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.avatars {
+  display: flex;
+}
+
+.avatars span {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  margin-left: -7px;
+  border: 2px solid var(--surface);
+  border-radius: 50%;
+  background: var(--sage);
+  color: var(--on-sage);
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
+.avatars span:first-child {
+  margin-left: 0;
+}
+
+.avatars span:nth-child(2) {
+  background: #d8c3a5;
+}
+
+.avatars span:nth-child(3) {
+  background: #b9c4cf;
+}
+
+.group {
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+}
+
+.check {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border: 2px solid var(--muted);
+  border-radius: 50%;
+}
+
+.check svg {
+  width: 16px;
+  height: 16px;
+}
+
+.done .check {
+  border-color: var(--sage);
+  background: var(--sage);
+  color: var(--on-sage);
+}
+
+.name {
+  flex: 1;
+  min-width: 0;
+  line-height: 1.3;
+}
+
+.name .caption {
+  display: block;
+}
+
+.done .name {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+.amount {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.quick-add {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 52px;
+  margin: 16px 0 0;
+  padding: 0 10px;
+  border-radius: 26px;
+  background: var(--surface);
+  box-shadow: var(--float);
+  color: var(--muted);
+}
+
+.quick-add span {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--sage);
+  color: var(--on-sage);
+  font-size: 1.4rem;
+  line-height: 1;
+}
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(24rem, 100%), 1fr));
+  gap: 24px 48px;
+  margin-top: 24px;
+}
+
+.features p {
+  margin: 0;
+}
+
+/* Two recipes and the one line they make. The tones are the app's own for recipes without a photo. */
+
+.sum {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.6fr;
+  align-items: center;
+  gap: 16px;
+  max-width: 44rem;
+  margin: 24px 0 32px;
+}
+
+.tile b,
+.tile .caption {
+  display: block;
+}
+
+.tile b {
+  margin-top: 8px;
+  font-size: 0.94rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.mono {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  border-radius: 14px;
+  background: var(--tone);
+  color: rgba(31, 38, 34, 0.8);
+  font-size: 2.5rem;
+  font-weight: 700;
+}
+
+.total {
+  padding: 8px 16px;
+}
+
+.plans {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr));
+  gap: 16px;
+  margin: 24px 0;
+}
+
+/* Support and privacy */
+
+.page-head {
+  padding: 40px 0 8px;
+}
+
+.page-head p {
+  margin: 8px 0 0;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 8px 20px;
+  border-radius: 12px;
+  background: var(--sage);
+  color: var(--on-sage);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.button:hover {
+  text-decoration: underline;
+}
+
+details {
+  border-bottom: 1px solid var(--rule);
+}
+
+summary {
+  padding: 14px 0;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+details > p {
+  margin: 0 0 16px;
+}
+
+.policy h2 {
+  margin-top: 40px;
+  font-size: 1.375rem;
+}
+
+ul {
+  padding-left: 1.2em;
+}
+
+li + li {
+  margin-top: 6px;
+}
+
+.list li + .row,
+.total .row {
+  margin-top: 0;
+}
+
+.list .row + .row {
+  border-top: 1px solid var(--rule);
+}
+
+@media (max-width: 760px) {
+  .hero {
+    grid-template-columns: 1fr;
+    padding-top: 24px;
+  }
+
+  .sum {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .total {
+    grid-column: 1 / -1;
+  }
+}
