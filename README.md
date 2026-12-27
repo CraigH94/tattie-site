@@ -9,7 +9,7 @@ This repository holds Tattie's website, published with GitHub Pages:
 - [Privacy Policy](https://craigh94.github.io/tattie-site/privacy.html)
 
 To report a problem, ask a question or suggest something,
-[open an issue](https://github.com/CraigH94/tattie-support/issues). Please say which phone you have and its Android or iOS
+[open an issue](https://github.com/CraigH94/tattie-site/issues). Please say which phone you have and its Android or iOS
 version. Issues are public, so don't post personal information.
 
 The app's source code isn't here.
